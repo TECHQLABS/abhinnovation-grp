@@ -1,0 +1,742 @@
+/* ==========================================================================
+   Abhinnovation Media & Entertainment LLP — page styles
+   Load AFTER ./style.css. Reset, body font (Geist), .page-wrap (page
+   background), section padding (48px 12px) and .container (1280px) all come
+   from style.css. Layout follows the approved design:
+   hero -> About -> Our Ventures -> closing banner.
+   Classes are prefixed "mm-" to avoid collisions with the main sheet.
+   ========================================================================== */
+
+
+/* ---------- shared ---------- */
+
+.mm-reveal{
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.mm-reveal.in{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mm-rule{
+  width: 80px;
+  height: 3px;
+  background: #2563eb;
+}
+
+.mm-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform .35s ease, box-shadow .35s ease, gap .25s ease, background .3s ease, color .3s ease;
+}
+
+.mm-btn:hover{
+  gap: 16px;
+  transform: translateY(-3px);
+}
+
+.mm-btn-solid{
+  background: #0F2A63;
+  color: #ffffff;
+}
+
+.mm-btn-solid:hover{
+  box-shadow: 0 18px 45px rgba(15,42,99,.35);
+}
+
+.mm-btn-outline{
+  border: 1.5px solid #2563eb;
+  color: #1d4ed8;
+  font-size: 15px;
+  padding: 11px 26px;
+}
+
+.mm-btn-outline:hover{
+  background: #2563eb;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .mm-reveal{
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ---------- hero ---------- */
+
+/* top padding clears the absolutely-positioned #siteHeader pill */
+section.mm-hero{
+  position: relative;
+  overflow: hidden;
+  padding-top: 130px;
+  padding-bottom: 110px;
+  background:
+    radial-gradient(520px 520px at 82% 40%, rgba(147,186,255,.35), transparent 70%),
+    linear-gradient(180deg, #f9fbff 0%, #eef4ff 100%);
+}
+
+/* soft blue wave along the bottom edge */
+section.mm-hero::before,
+section.mm-hero::after{
+  content: "";
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+}
+
+section.mm-hero::before{
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(90deg, rgba(190,214,255,.55) 0%, rgba(147,186,255,.55) 100%);
+}
+
+section.mm-hero::after{
+  bottom: -50px;
+  height: 120px;
+  background: #F5F8FC;
+}
+
+.mm-hero-grid{
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.mm-hero h1{
+  font-family: "Sora", sans-serif;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0F2A63;
+}
+
+.mm-hero h1 span{
+  display: block;
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mm-tagline{
+  margin-top: 22px;
+  font-family: "Sora", sans-serif;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.25;
+  color: #0F2A63;
+}
+
+.mm-hero .mm-rule{
+  margin: 22px 0 30px;
+}
+
+.mm-hero p.mm-lede{
+  max-width: 480px;
+  margin-bottom: 30px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #0B1830;
+}
+
+.mm-art{
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-left: auto;
+}
+
+.mm-art .mm-float{
+  animation: mmFloat 6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes mmFloat{
+  0%, 100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+
+/* hover wobble: each illustration piece wiggles when the pointer touches it */
+.mm-wob{
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  cursor: pointer;
+}
+
+.mm-wob-mic,
+.mm-wob-clap{
+  transform-origin: 50% 100%;
+}
+
+.mm-wob:hover{
+  animation: mmWobble .7s ease-in-out;
+}
+
+@keyframes mmWobble{
+  0%   { transform: rotate(0deg) translateY(0); }
+  15%  { transform: rotate(-5deg) translateY(-3px); }
+  35%  { transform: rotate(4deg) translateY(-2px); }
+  55%  { transform: rotate(-3deg) translateY(-1px); }
+  75%  { transform: rotate(1.5deg); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .mm-art .mm-float,
+  .mm-wob:hover{
+    animation: none;
+  }
+}
+
+@media only screen and (max-width: 1024px){
+  .mm-hero-grid{
+    grid-template-columns: 1fr;
+  }
+  .mm-art{
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+@media only screen and (max-width: 767px){
+  section.mm-hero{
+    padding-top: 110px;
+    padding-bottom: 80px;
+  }
+  .mm-hero h1{
+    font-size: 38px;
+  }
+  .mm-hero h1 span{
+    font-size: 28px;
+  }
+  .mm-tagline{
+    font-size: 24px;
+  }
+}
+
+
+/* ---------- About ---------- */
+
+.mm-about-grid{
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+}
+
+.mm-about-text{
+  padding-right: 56px;
+}
+
+.mm-about-text h2{
+  font-family: "Sora", sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #0F2A63;
+}
+
+.mm-about-text .mm-rule{
+  margin: 18px 0 26px;
+}
+
+.mm-about-text p{
+  font-size: 17px;
+  line-height: 1.7;
+  color: #0B1830;
+}
+
+.mm-about-text p + p{
+  margin-top: 16px;
+}
+
+.mm-pillars{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 32px 0 32px 48px;
+  border-left: 2px solid #dbe6f7;
+}
+
+.mm-pillar{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.35;
+  color: #0F2A63;
+}
+
+.mm-pillar-ico{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #e3edff;
+  color: #0F2A63;
+  font-size: 38px;
+  transition: transform .35s ease, background .35s ease, color .35s ease;
+}
+
+.mm-pillar:hover .mm-pillar-ico{
+  transform: translateY(-5px) scale(1.06);
+  background: #0F2A63;
+  color: #ffffff;
+}
+
+@media only screen and (max-width: 1024px){
+  .mm-about-grid{
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .mm-about-text{
+    padding-right: 0;
+  }
+  .mm-pillars{
+    padding: 32px 0 0;
+    border-left: none;
+    border-top: 2px solid #dbe6f7;
+  }
+}
+
+@media only screen and (max-width: 767px){
+  .mm-about-text h2{
+    font-size: 28px;
+  }
+  .mm-pillars{
+    gap: 12px;
+  }
+  .mm-pillar{
+    font-size: 15px;
+  }
+  .mm-pillar-ico{
+    width: 72px;
+    height: 72px;
+    font-size: 28px;
+  }
+}
+
+
+/* ---------- Our Ventures ---------- */
+
+.mm-ventures-head{
+  margin-bottom: 44px;
+  text-align: center;
+}
+
+.mm-ventures-head h2{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  font-family: "Sora", sans-serif;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0F2A63;
+}
+
+.mm-ventures-head h2::before,
+.mm-ventures-head h2::after{
+  content: "";
+  width: 110px;
+  height: 2px;
+  background: #2563eb;
+}
+
+.mm-ventures-head p{
+  margin-top: 8px;
+  font-size: 21px;
+  color: #0B1830;
+}
+
+.mm-cols{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* white rounded card with a coloured wave in the top-left and bottom-right corners */
+.mm-card{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  min-height: 460px;
+  padding: 44px 32px 36px;
+  text-align: center;
+  border-radius: 28px;
+  border: 1px solid #d6e4f8;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(37,99,235,.10);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.mm-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(8,21,51,0.25);
+}
+
+.mm-card > *:not(.mm-wave){
+  position: relative;
+  z-index: 1;
+}
+
+.mm-wave{
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mm-wave::before,
+.mm-wave::after{
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* top-left: two overlapping bands */
+.mm-wave-tl{
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 120px;
+}
+
+.mm-wave-tl::before{
+  top: -80px;
+  left: -90px;
+  width: 300px;
+  height: 130px;
+  transform: rotate(-28deg);
+  background: linear-gradient(90deg, #1d62d6, #8cc3ff);
+}
+
+.mm-wave-tl::after{
+  top: -62px;
+  left: -78px;
+  width: 300px;
+  height: 130px;
+  transform: rotate(-28deg);
+  background: linear-gradient(90deg, #cfe4ff, transparent);
+  opacity: .75;
+}
+
+/* bottom-right: lighter swoosh */
+.mm-wave-br{
+  right: 0;
+  bottom: 0;
+  width: 240px;
+  height: 110px;
+}
+
+.mm-wave-br::before{
+  right: -90px;
+  bottom: -70px;
+  width: 300px;
+  height: 120px;
+  transform: rotate(-24deg);
+  background: linear-gradient(90deg, transparent, #8cc3ff);
+  opacity: .85;
+}
+
+.mm-wave-br::after{
+  right: -70px;
+  bottom: -86px;
+  width: 280px;
+  height: 120px;
+  transform: rotate(-24deg);
+  background: linear-gradient(90deg, transparent, #1d62d6);
+  opacity: .8;
+}
+
+
+/* per-card wave colours (hardcoded, no CSS variables) */
+.mm-card-canvass .mm-wave-tl::before{ background: linear-gradient(90deg, #1d62d6, #8cc3ff); }
+.mm-card-canvass .mm-wave-tl::after{ background: linear-gradient(90deg, #d8eaff, transparent); }
+.mm-card-canvass .mm-wave-br::before{ background: linear-gradient(90deg, transparent, #8cc3ff); }
+.mm-card-canvass .mm-wave-br::after{ background: linear-gradient(90deg, transparent, #1d62d6); }
+
+.mm-card-avaloknam .mm-wave-tl::before{ background: linear-gradient(90deg, #cf3d78, #f2a9c6); }
+.mm-card-avaloknam .mm-wave-tl::after{ background: linear-gradient(90deg, #fbd9e7, transparent); }
+.mm-card-avaloknam .mm-wave-br::before{ background: linear-gradient(90deg, transparent, #f2a9c6); }
+.mm-card-avaloknam .mm-wave-br::after{ background: linear-gradient(90deg, transparent, #cf3d78); }
+
+.mm-card-sarita .mm-wave-tl::before{ background: linear-gradient(90deg, #7387ac, #c9d2e3); }
+.mm-card-sarita .mm-wave-tl::after{ background: linear-gradient(90deg, #e6eaf2, transparent); }
+.mm-card-sarita .mm-wave-br::before{ background: linear-gradient(90deg, transparent, #c9d2e3); }
+.mm-card-sarita .mm-wave-br::after{ background: linear-gradient(90deg, transparent, #7387ac); }
+
+.mm-logo{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+  margin-top: 10px;
+}
+
+.mm-logo-tag{
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.mm-card-rule{
+  width: 100px;
+  height: 3px;
+  margin: 22px 0 26px;
+}
+
+.mm-card p.mm-desc{
+  font-size: 19px;
+  line-height: 1.65;
+  color: #0B1830;
+}
+
+.mm-card .mm-btn{
+  margin-top: auto;
+}
+
+.mm-card p.mm-desc + .mm-btn{
+  margin-top: 28px;
+}
+
+/* Canvass Media */
+.mm-logo-canvass svg{
+  width: 92px;
+  height: 92px;
+}
+
+.mm-logo-canvass b{
+  margin-top: 4px;
+  font-family: "Sora", sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1763d3;
+}
+
+.mm-logo-canvass .mm-logo-tag{
+  color: #1763d3;
+}
+
+.mm-card-canvass .mm-card-rule{
+  background: #1763d3;
+}
+
+/* Avaloknam */
+.mm-logo-avaloknam b{
+  position: relative;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #7a1233;
+}
+
+.mm-logo-avaloknam b sup{
+  position: absolute;
+  top: 6px;
+  right: -22px;
+  font-family: "Geist", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.mm-logo-avaloknam .mm-logo-tag{
+  margin-top: 14px;
+  color: #7a1233;
+}
+
+.mm-card-avaloknam .mm-card-rule{
+  background: #7a1233;
+}
+
+/* Saritalokcinemas */
+.mm-logo-sarita{
+  flex-direction: row;
+  gap: 12px;
+}
+
+.mm-logo-sarita svg{
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+
+.mm-logo-sarita div{
+  text-align: left;
+}
+
+.mm-logo-sarita b{
+  display: block;
+  font-family: "Sora", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #0B1830;
+}
+
+.mm-logo-sarita small{
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0B1830;
+}
+
+.mm-card-sarita .mm-card-rule{
+  background: #0F2A63;
+}
+
+@media only screen and (max-width: 1280px){
+  .mm-logo-sarita{
+    flex-direction: column;
+  }
+  .mm-logo-sarita div{
+    text-align: center;
+  }
+}
+
+@media only screen and (max-width: 1024px){
+  .mm-ventures-head h2{
+    font-size: 36px;
+  }
+  .mm-cols{
+    grid-template-columns: 1fr 1fr;
+  }
+  .mm-card-sarita{
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 12px);
+  }
+}
+
+@media only screen and (max-width: 767px){
+  .mm-ventures-head h2{
+    font-size: 30px;
+    gap: 14px;
+  }
+  .mm-ventures-head h2::before,
+  .mm-ventures-head h2::after{
+    width: 36px;
+  }
+  .mm-ventures-head p{
+    font-size: 17px;
+  }
+  .mm-cols{
+    grid-template-columns: 1fr;
+  }
+  .mm-card-sarita{
+    width: auto;
+  }
+  .mm-card{
+    min-height: 0;
+    padding: 36px 24px 32px;
+  }
+}
+
+
+/* ---------- closing banner ---------- */
+
+section.mm-tight{
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.mm-banner{
+  position: relative;
+  overflow: hidden;
+  padding: 56px;
+  border-radius: 24px;
+  background: linear-gradient(100deg, #0b2a7a 0%, #1546b0 60%, #3b82f6 100%);
+}
+
+.mm-banner h2{
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  font-family: "Sora", sans-serif;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.mm-banner .mm-rule{
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+  width: 80px;
+  height: 2px;
+  background: #7FB2FF;
+}
+
+.mm-banner-film{
+  position: absolute;
+  right: -40px;
+  bottom: -30px;
+  width: 62%;
+  height: auto;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
+}
+
+/* film strip runs like a conveyor belt: 420px is a multiple of both the
+   hole spacing (30px) and the frame spacing (84px), so the loop is seamless */
+.mm-belt{
+  animation: mmBelt 10s linear infinite;
+}
+
+@keyframes mmBelt{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(420px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .mm-belt{
+    animation: none;
+  }
+}
+
+@media only screen and (max-width: 767px){
+  .mm-banner{
+    padding: 36px 24px 110px;
+    border-radius: 20px;
+  }
+  .mm-banner h2{
+    font-size: 26px;
+  }
+  .mm-banner-film{
+    width: 110%;
+    right: -20px;
+    bottom: -20px;
+  }
+}
